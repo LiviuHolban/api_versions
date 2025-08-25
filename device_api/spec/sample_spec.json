@@ -1,0 +1,25 @@
+{
+  "release": "default",
+  "devices": [
+    { "name": "modem1", "type": "modem", "connection": { "port": "/dev/ttyUSB0" } },
+    { "name": "modem2", "type": "modem", "connection": { "port": "COM5" } }
+  ],
+  "actions": [
+    {
+      "feature": "send_traffic",
+      "version": { "major": 1, "minor": 1, "patch": 1 },
+      "params": { "bytes": 16, "pattern": 170 },
+      "devices": ["modem1", "modem2"]
+    },
+    {
+      "feature": "receive_traffic",
+      "version": { "major": 1, "minor": 0, "patch": 0 },
+      "params": { "max_bytes": 10 }
+    },
+    {
+      "feature": "imei",
+      "version": { "major": 1, "minor": 0, "patch": 0 },
+      "params": {}
+    }
+  ]
+}
